@@ -16,7 +16,7 @@ The API is paid per use. One job is a few calls; the Usage page of the Anthropic
    python agent.py
    ```
 
-3. For the voice lessons, download the two voice files once. To ask with your own voice, record a short question on your phone or computer, save it as a wav file, and upload it into the `season3` folder (right-click the folder, **Upload...**).
+3. For the voice lessons, download the two voice files once. To ask with your own voice, record a short question on your phone or computer, save it as a wav file, and upload it into the `season3` folder.
 
    ```
    python get_models.py
