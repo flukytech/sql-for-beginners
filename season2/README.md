@@ -2,7 +2,7 @@
 
 The AI (Claude, through the Anthropic API) writes the SQL, and you check it with what you learned in Season 1.
 
-The API is paid per use. One question in these lessons uses a few thousand tokens; the cost of each call shows up in your Anthropic Console.
+The API is paid per use. Each question is one call, or a few if the AI retries; the Usage page of the Anthropic Console shows the tokens and the cost.
 
 ## Start
 
