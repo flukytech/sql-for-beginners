@@ -1,4 +1,5 @@
 # Season 3, lessons 3-4: talk to the shop assistant, and hear the answer.
+#   python voice.py --hear question.wav        only the ear: print what Whisper heard
 #   python voice.py question.wav               your voice -> text -> the agent -> answer.wav
 #   python voice.py --say "Some words" out.wav  make a wav with the stock voice (to test without a microphone)
 # Both models are open and run on this computer's CPU: Whisper (speech to text), Kokoro (text to speech).
@@ -34,6 +35,11 @@ def speak(text, wav, voice="hf_alpha"):
 if __name__ == "__main__":
     if sys.argv[1] == "--say":
         speak(sys.argv[2], sys.argv[3], voice="am_michael")      # a second stock voice for the person
+        sys.exit()
+    if sys.argv[1] == "--hear":
+        start = time.time()
+        question = hear(sys.argv[2])
+        print(f"Heard ({time.time() - start:.1f} s): {question}")
         sys.exit()
 
     from agent import run_job, log

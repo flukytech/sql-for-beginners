@@ -16,7 +16,7 @@ The API is paid per use. One job is a few calls; the Usage page of the Anthropic
    python agent.py
    ```
 
-3. For the voice lessons, download the two voice files once:
+3. For the voice lessons, download the two voice files once. To ask with your own voice, record a short question on your phone or computer, save it as a wav file, and upload it into the `season3` folder (right-click the folder, **Upload...**).
 
    ```
    python get_models.py
@@ -28,7 +28,8 @@ The API is paid per use. One job is a few calls; the Usage page of the Anthropic
 |---|---|
 | `stock.sql` | Adds a `stock` table: units left and the reorder level for each product |
 | `agent.py` | The agent. Type a job after `You:`, or give one job: `python agent.py "Which products are running low?"` |
-| `voice.py` | Hears a question from a wav file, sends it to the agent, and says the answer out loud |
+| `voice.py` | `python voice.py --hear question.wav` prints what it heard. `python voice.py question.wav` also sends it to the agent and says the answer into `answer.wav` |
+| `day.py` | One day at the shop by voice: five jobs, each checked against the shop, and a score |
 | `get_models.py` | Downloads the open Kokoro voice files into `models/` |
 
 ## The safety rules in agent.py
