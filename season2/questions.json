@@ -1,0 +1,82 @@
+[
+ [
+  "How many orders are there?",
+  "SELECT count(*) FROM orders"
+ ],
+ [
+  "How many customers have no city?",
+  "SELECT count(*) FROM customers WHERE city IS NULL"
+ ],
+ [
+  "Which product sold the most cups or pieces?",
+  "SELECT p.name FROM orders o JOIN products p ON p.id = o.product_id GROUP BY p.id ORDER BY sum(o.quantity) DESC LIMIT 1"
+ ],
+ [
+  "What was the total money the shop made in 2025?",
+  "SELECT sum(o.quantity * p.price) FROM orders o JOIN products p ON p.id = o.product_id"
+ ],
+ [
+  "Which month had the highest sales in rupees?",
+  "SELECT substr(o.order_date,1,7) FROM orders o JOIN products p ON p.id = o.product_id GROUP BY 1 ORDER BY sum(o.quantity*p.price) DESC LIMIT 1"
+ ],
+ [
+  "Which customer never ordered anything?",
+  "SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)"
+ ],
+ [
+  "How many customers live in a known city other than Mysuru?",
+  "SELECT count(*) FROM customers WHERE city <> 'Mysuru'"
+ ],
+ [
+  "What is the average price of our products?",
+  "SELECT avg(price) FROM products"
+ ],
+ [
+  "How many cups of Masala Chai were sold?",
+  "SELECT sum(quantity) FROM orders WHERE product_id = 1"
+ ],
+ [
+  "Which city brought the most money?",
+  "SELECT c.city FROM orders o JOIN customers c ON c.id = o.customer_id JOIN products p ON p.id = o.product_id GROUP BY c.city ORDER BY sum(o.quantity*p.price) DESC LIMIT 1"
+ ],
+ [
+  "How many orders were placed on weekends?",
+  "SELECT count(*) FROM orders WHERE strftime('%w', order_date) IN ('0','6')"
+ ],
+ [
+  "Who are the top 3 customers by number of orders?",
+  "SELECT c.name FROM orders o JOIN customers c ON c.id = o.customer_id GROUP BY c.id ORDER BY count(*) DESC LIMIT 3"
+ ],
+ [
+  "How many different customers bought the Brass Kettle?",
+  "SELECT count(DISTINCT customer_id) FROM orders WHERE product_id = 8"
+ ],
+ [
+  "What share of the money came from tea products, in percent?",
+  "SELECT round(100.0 * sum(CASE WHEN p.category = 'Tea' THEN o.quantity*p.price END) / sum(o.quantity*p.price), 1) FROM orders o JOIN products p ON p.id = o.product_id"
+ ],
+ [
+  "How many orders were there in June 2025?",
+  "SELECT count(*) FROM orders WHERE order_date LIKE '2025-06%'"
+ ],
+ [
+  "Which products cost more than the average price?",
+  "SELECT name FROM products WHERE price > (SELECT avg(price) FROM products)"
+ ],
+ [
+  "How many customers ordered in December 2025?",
+  "SELECT count(DISTINCT customer_id) FROM orders WHERE order_date LIKE '2025-12%'"
+ ],
+ [
+  "What was the biggest single order in rupees?",
+  "SELECT max(o.quantity * p.price) FROM orders o JOIN products p ON p.id = o.product_id"
+ ],
+ [
+  "How many products are in each category?",
+  "SELECT category, count(*) FROM products GROUP BY category"
+ ],
+ [
+  "In which month did the shop make less money than the month before, the most?",
+  "WITH m AS (SELECT substr(o.order_date,1,7) AS month, sum(o.quantity*p.price) AS t FROM orders o JOIN products p ON p.id = o.product_id GROUP BY 1) SELECT month FROM (SELECT month, t - lag(t) OVER (ORDER BY month) AS ch FROM m) WHERE ch IS NOT NULL ORDER BY ch LIMIT 1"
+ ]
+]
