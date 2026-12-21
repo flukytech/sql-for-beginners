@@ -1,0 +1,5 @@
+models/
+backups/
+actions.log
+*.wav
+__pycache__/

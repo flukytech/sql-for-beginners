@@ -1,0 +1,5 @@
+anthropic
+faster-whisper
+kokoro-onnx
+soundfile
+av<19
